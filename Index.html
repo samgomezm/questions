@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quién es más probable que...?</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        #card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 700px;
+            min-height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            line-height: 1.3;
+            transition: opacity 0.3s ease;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 35px;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            border: none;
+            border-radius: 10px;
+            background: #0078ff;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background: #005fcc;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="card">Presiona el botón para mostrar una pregunta</div>
+    <button id="btn">Nueva pregunta</button>
+
+    <script>
+        const preguntas = [
+            "¿Quién es más probable que llegue tarde a su propia fiesta?",
+            "¿Quién es más probable que se olvide dónde dejó las llaves?",
+            "¿Quién es más probable que se tropiece sin razón?",
+            "¿Quién es más probable que se ría en un momento serio?",
+            "¿Quién es más probable que se quede dormido en el transporte público?",
+            "¿Quién es más probable que se pierda incluso usando GPS?",
+            "¿Quién es más probable que confunda una fecha importante?",
+            "¿Quién es más probable que haga una broma en el peor momento?",
+            "¿Quién es más probable que se quede sin batería en el celular?",
+            "¿Quién es más probable que derrame su bebida?",
+            "¿Quién es más probable que lea un libro en un solo día?",
+            "¿Quién es más probable que empiece un proyecto y no lo termine?",
+            "¿Quién es más probable que organice todo por colores?",
+            "¿Quién es más probable que recuerde el cumpleaños de todos?",
+            "¿Quién es más probable que se quede hablando hasta tarde?",
+            "¿Quién es más probable que haga una lista para todo?",
+            "¿Quién es más probable que se emocione por cosas pequeñas?",
+            "¿Quién es más probable que haga amigos en cualquier lugar?",
+            "¿Quién es más probable que se olvide de contestar mensajes?",
+            "¿Quién es más probable que limpie cuando está estresado?",
+            "¿Quién es más probable que se quede atrapado en el tráfico por tomar un mal desvío?",
+            "¿Quién es más probable que compre algo que no necesita?",
+            "¿Quién es más probable que cocine algo nuevo sin receta?",
+            "¿Quién es más probable que se quede sin gasolina?",
+            "¿Quién es más probable que pierda un documento importante?",
+            "¿Quién es más probable que llegue primero a una reunión?",
+            "¿Quién es más probable que olvide pagar un recibo?",
+            "¿Quién es más probable que haga una compra impulsiva?",
+            "¿Quién es más probable que se quede viendo series toda la noche?",
+            "¿Quién es más probable que se quede sin datos móviles?",
+            "¿Quién es más probable que cuente la misma historia varias veces?",
+            "¿Quién es más probable que haga un comentario sin filtro?",
+            "¿Quién es más probable que se meta en una situación rara sin querer?",
+            "¿Quién es más probable que se ría tan fuerte que contagie a todos?",
+            "¿Quién es más probable que se equivoque de persona al saludar?",
+            "¿Quién es más probable que se quede hablando solo sin darse cuenta?",
+            "¿Quién es más probable que haga un chiste malo pero igual haga reír?",
+            "¿Quién es más probable que se olvide de dónde estacionó?",
+            "¿Quién es más probable que se quede encerrado fuera de su casa?",
+            "¿Quién es más probable que se confunda de día de la semana?",
+            "¿Quién es más probable que se ría de un chiste que no entendió?",
+            "¿Quién es más probable que hable con un perro como si fuera una persona?",
+            "¿Quién es más probable que se asuste con su propia sombra?",
+            "¿Quién es más probable que haga un sonido raro sin querer en silencio total?",
+            "¿Quién es más probable que se tome una selfie accidental con la cámara frontal?",
+            "¿Quién es más probable que confunda una canción y la cante con letra inventada?",
+            "¿Quién es más probable que se quede pegado viendo memes por horas?",
+            "¿Quién es más probable que haga una imitación ridícula para hacer reír al grupo?",
+            "¿Quién es más probable que se quede mirando al vacío pensando en nada?",
+            "¿Quién es más probable que abra la refrigeradora sin saber qué buscaba?"
+	    "¿Quién cree que siempre tiene la razón aunque no sepa nada?"
+            "¿Quién sería capaz de perder hasta en un juego sin reglas?"
+            "¿Quién piensa que es influencer porque tiene 200 seguidores?"
+            "¿Quién se arregla más para salir a la tienda que para una fiesta?"
+            "¿Quién se cree chef por saber hacer arroz con huevo?"
+            "¿Quién sería capaz de llegar tarde a su propio funeral?"
+            "¿Quién cree que sabe bailar pero parece que está peleando con el piso?"
+            "¿Quién se cree experto en fútbol solo porque grita “¡gol!” más fuerte?"
+            "¿Quién sería el más probable en dar consejos que nunca sigue?"
+            "¿Quién se cree cantante pero ni en la ducha afina?"
+            "¿Quién piensa que es gracioso pero solo se ríe de sus propios chistes?"
+            "¿Quién cree que es multitasking porque puede comer y ver Netflix al mismo tiempo?"
+            "¿Quién piensa que es “fit” porque sube una foto en el gimnasio una vez al año?"
+            "¿Quién sería el más probable en dar “me gusta” a su propia publicación?"
+            "¿Quién cree que sabe inglés porque canta “Despacito” en versión remix?"
+            "¿Quién piensa que es profundo porque pone frases de Paulo Coelho en Instagram?"
+            "¿Quién cree que es gamer porque juega Candy Crush?"
+            "¿Quién piensa que es fashionista porque combina chanclas con medias?"
+            "¿Quién cree que es romántico porque manda memes de perritos?"
+            "¿Quién piensa que es “cool” porque dice palabras en inglés mal pronunciadas?"
+            "¿Quién cree que es filósofo porque se toma un café mirando al vacío?"
+            "¿Quién piensa que es líder porque organiza la salida al parque?"
+            "¿Quién cree que es artista porque dibuja palitos y caritas felices?"
+            "¿Quién piensa que es sabio porque da consejos de Google?"
+            "¿Quién cree que es “techie” porque sabe reiniciar el WiFi?"
+
+        ];
+
+        function nuevaPregunta() {
+            const card = document.getElementById("card");
+            card.style.opacity = 0;
+
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * preguntas.length);
+                card.textContent = preguntas[randomIndex];
+                card.style.opacity = 1;
+            }, 200);
+        }
+
+        document.getElementById("btn").addEventListener("click", nuevaPregunta);
+    </script>
+
+</body>
+</html>
